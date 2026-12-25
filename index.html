@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مراجعة حضارة أوروبا في العصور الوسطى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <button id="backBtn" class="back" hidden>‹ رجوع</button>
+  <div class="brand">حضارة أوروبا في العصور الوسطى</div>
+  <a class="ig" href="https://instagram.com/onemorehero" target="_blank" rel="noopener" aria-label="إنستجرام onemorehero"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.25" fill="currentColor"/></svg><span>@onemorehero</span></a>
+</header>
+
+<main id="app">
+
+  <!-- ============ HOME ============ -->
+  <section id="screen-home" class="screen active">
+    <div class="hero">
+      <h1>مراجعة المقرر</h1>
+      <p class="sub">اثنا عشر سؤالًا من أوراق الامتحانات السابقة — د. هويدا سيد علي</p>
+    </div>
+    <div class="stats" id="homeStats"></div>
+    <nav class="modes">
+      <button class="mode" data-go="m1">
+        <span class="mi">١</span>
+        <span class="mt">ركّب الهيكل</span>
+        <span class="md">ترتيب أفكار الإجابة قبل الحفظ — يدربك على تسلسل الهيكل</span>
+      </button>
+      <button class="mode" data-go="m2">
+        <span class="mi">٢</span>
+        <span class="mt">بطاقات مراجعة</span>
+        <span class="md">سؤال ثم إجابة وتقييم نفسك — يدربك على الاسترجاع</span>
+      </button>
+      <button class="mode" data-go="m3">
+        <span class="mi">٣</span>
+        <span class="mt">النقاط الدخيلة</span>
+        <span class="md">ميّز نقاط الإجابة من نقاط سؤال آخر — يدربك على الانتقاء</span>
+      </button>
+      <button class="mode" data-go="m4">
+        <span class="mi">٤</span>
+        <span class="mt">محاكاة الامتحان</span>
+        <span class="md">سؤالان من أوراق د. هويدا وساعتان — يدربك على الوقت</span>
+      </button>
+    </nav>
+    <p class="foot">التقدم محفوظ في هذا المتصفح فقط.</p>
+    <p class="foot igfoot">إنستجرام: <a href="https://instagram.com/onemorehero" target="_blank" rel="noopener">@onemorehero</a></p>
+  </section>
+
+  <!-- ============ MODE 1 ============ -->
+  <section id="screen-m1" class="screen">
+    <div class="bar">
+      <span class="pill" id="m1count"></span>
+      <span class="pill" id="m1prog"></span>
+    </div>
+    <div class="card qcard">
+      <div class="qtext" id="m1q"></div>
+      <div class="prov" id="m1prov"></div>
+    </div>
+    <div class="prompt" id="m1prompt" hidden>
+      <div class="ptext">اكتب الهيكل في ورقة قبل ما تدوس</div>
+      <div class="pbtns">
+        <button class="btn small" id="m1timer">ابدأ المؤقت</button>
+        <button class="btn ghost small" id="m1skip">تخطي</button>
+      </div>
+      <div class="timerbar" id="m1timerbar" hidden><span></span></div>
+    </div>
+    <div class="answerline" id="m1answer" aria-live="polite"></div>
+    <div class="chips" id="m1chips"></div>
+    <div id="m1reveal"></div>
+  </section>
+
+  <!-- ============ MODE 2 ============ -->
+  <section id="screen-m2" class="screen">
+    <div class="bar">
+      <span class="pill" id="m2count"></span>
+      <span class="pill" id="m2due"></span>
+    </div>
+    <div class="card qcard">
+      <div class="qtext" id="m2q"></div>
+      <div class="prov" id="m2prov"></div>
+    </div>
+    <div class="prompt" id="m2prompt" hidden>
+      <div class="ptext">اكتب الهيكل في ورقة قبل ما تدوس</div>
+      <div class="pbtns">
+        <button class="btn small" id="m2timer">ابدأ المؤقت</button>
+        <button class="btn ghost small" id="m2skip">تخطي</button>
+      </div>
+      <div class="timerbar" id="m2timerbar" hidden><span></span></div>
+    </div>
+    <button class="btn wide" id="m2show">أظهر الإجابة</button>
+    <div id="m2answer" class="reveal" hidden></div>
+    <div class="rate" id="m2rate" hidden>
+      <button class="btn ok" data-rate="1">كنت فاكر</button>
+      <button class="btn bad" data-rate="0">نسيت</button>
+    </div>
+  </section>
+
+  <!-- ============ MODE 3 ============ -->
+  <section id="screen-m3" class="screen">
+    <div class="bar">
+      <span class="pill">اختر ٥ نقاط تنتمي للإجابة</span>
+    </div>
+    <div class="card qcard">
+      <div class="qtext" id="m3q"></div>
+      <div class="prov" id="m3prov"></div>
+    </div>
+    <div class="chips grid" id="m3chips"></div>
+    <button class="btn wide" id="m3check">تحقق</button>
+    <div id="m3result"></div>
+  </section>
+
+  <!-- ============ MODE 4 ============ -->
+  <section id="screen-m4" class="screen">
+    <div class="bar">
+      <span class="pill timer" id="m4clock">٠٢:٠٠:٠٠</span>
+      <span class="pill" id="m4best"></span>
+    </div>
+    <div id="m4setup">
+      <p class="lead">سؤالان من أوراق د. هويدا سيد علي. الهيكل مخفي حتى نهاية الوقت أو حتى تسليمك.</p>
+      <ul class="lead" style="padding-right:18px;line-height:2">
+        <li>ساعتان كاملتان، والعداد يستمر لو أغلقت الصفحة ورجعت.</li>
+        <li>اكتب في ورقة كما في الامتحان، بلا هيكل ولا إجابة.</li>
+        <li>بعد التسليم تظهر الإجابتان وتقيّم نفسك.</li>
+      </ul>
+      <button class="btn wide" id="m4start">ابدأ المحاكاة</button>
+    </div>
+    <div id="m4run" hidden>
+      <div class="card qcard" id="m4q1"></div>
+      <div class="card qcard" id="m4q2"></div>
+      <div class="prompt" id="m4prompt">
+        <div class="ptext">اكتب الهيكل في ورقة قبل ما تدوس</div>
+        <div class="pbtns">
+          <button class="btn small" id="m4timer">ابدأ المؤقت</button>
+          <button class="btn ghost small" id="m4skip">تخطي</button>
+        </div>
+        <div class="timerbar" id="m4timerbar" hidden><span></span></div>
+      </div>
+      <button class="btn wide" id="m4submit">سلّم وأظهر الإجابتين</button>
+      <div id="m4answers"></div>
+      <div class="rate" id="m4rate" hidden>
+        <div class="rateq">قيّم نفسك في السؤالين معًا</div>
+        <div class="ratebtns">
+          <button class="btn ok" data-score="2">جبتهم</button>
+          <button class="btn mid" data-score="1">نصفهم</button>
+          <button class="btn bad" data-score="0">ضعيف</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="assets/app.js?v=3"></script>
+</body>
+</html>
